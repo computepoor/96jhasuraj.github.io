@@ -1,39 +1,44 @@
----
-common-css:
-  - "/assets/css/bootstrap-social.css"
-  - "/assets/css/beautifuljekyll.css"
-common-ext-css:
-  - href: "https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
-    sri: "sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
-  - "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-  - "https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic"
-  - "https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800"
-common-ext-js:
-  - href: "https://code.jquery.com/jquery-3.5.1.slim.min.js"
-    sri: "sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs="
-  - href: "https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-    sri: "sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
-  - href: "https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
-    sri: "sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
-common-js:
-  - "/assets/js/beautifuljekyll.js"
----
-
-<!DOCTYPE html>
-<html lang="{{ page.language | default: site.language | default: 'en' }}">
-<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
-{% include head.html %}
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page.title | escape }} · computepoor</title>
+  <meta name="description" content="{{ page.subtitle | default: site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" type="application/rss+xml" href="{{ '/feed.xml' | relative_url }}">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}">
+  {% if page.mathjax %}
+  <script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } }</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  {% endif %}
+</head>
 <body>
-  {% include gtm_body.html %}
-
-  {% include nav.html %}
-
-  {{ content }}
-
-  {% include footer.html %}
-
-  {% include footer-scripts.html %}
-
+  <header>
+    <a class="brand" href="{{ '/' | relative_url }}"><span aria-hidden="true">∿</span> computepoor</a>
+    <nav aria-label="Main">
+      <a href="{{ '/' | relative_url }}">Writing</a>
+      <a href="{{ '/projects/' | relative_url }}">Projects</a>
+      <a href="{{ '/aboutme/' | relative_url }}">About</a>
+      <button hidden aria-label="Switch color theme">◐</button>
+    </nav>
+  </header>
+  <main>{{ content }}</main>
+  <footer>© {{ site.time | date: '%Y' }} Suraj Jha
+    <a href="https://github.com/computepoor">GitHub ↗</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </footer>
+  <script>
+    const toggle = document.querySelector('header button')
+    toggle.hidden = false
+    toggle.onclick = () => {
+      const root = document.documentElement
+      root.dataset.theme = getComputedStyle(root).colorScheme === 'dark' ? 'light' : 'dark'
+      try { localStorage.setItem('theme', root.dataset.theme) } catch {}
+    }
+  </script>
 </body>
 </html>

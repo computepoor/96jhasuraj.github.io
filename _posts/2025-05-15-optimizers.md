@@ -1,17 +1,17 @@
 ---
 layout: post
-title: Demystifying Optimizers
-subtitle: A Gentle Dive into SGD, Momentum, RMSprop, and Adam!
-gh-repo: 96jhasuraj/96jhasuraj.github.io
-gh-badge: [star, fork, follow]
+title: Demystifying optimizers
+subtitle: SGD, momentum, RMSProp and Adam on the same loss surface.
 tags: [Adam,SGD,ML,DL,RMSPROP]
 comments: true
 mathjax: true
 author: Suraj Jha
 ---
 
+[View the companion notebook on GitHub](https://github.com/computepoor/AI/blob/main/blog%20related/optimizers.ipynb)
+
 {: .box-success}
-This is a demo post to explore different optimisation algorithms. To increase understanding I would use a small elliptic 2D cost funtion. Code implementation for all optimizers used in this blog can be found in the [github repo](https://github.com/96jhasuraj/LearnAI/blob/main/readings/optimization%20algorithms.ipynb)  
+I compare four optimization algorithms on a two-dimensional elliptical loss surface.
 
 
 # Setting up code
@@ -29,7 +29,7 @@ Z = loss_fn(X, Y)
 ```
 Our loss surface looks like this : 
 
-![Contour Plot](/assets/img/contour_plot_15may_2025.png){: .mx-auto.d-block :}
+![Contour Plot]({{ site.baseurl }}/assets/img/contour_plot_15may_2025.png){: .mx-auto.d-block :}
 
 ---
 
@@ -50,7 +50,7 @@ where:
 
 The basic idea is to move in the direction of steepest descent and repeat the process from the new position, iteratively. It's easy to implement, but it can be **noisy**—especially on mini-batches or high-variance gradients, as we can see in the plot below.
 
-![SGD Contour Plot](/assets/img/SGD_contour_plot_15may_2025.png){: .mx-auto.d-block :}
+![SGD Contour Plot]({{ site.baseurl }}/assets/img/SGD_contour_plot_15may_2025.png){: .mx-auto.d-block :}
 
 ---
 
@@ -68,7 +68,7 @@ where:
 
 - \\( \beta \\): momentum coefficient
 
-![SGD Contour Plot](/assets/img/momentum_contour_plot_15may_2025.png){: .mx-auto.d-block :}
+![SGD Contour Plot]({{ site.baseurl }}/assets/img/momentum_contour_plot_15may_2025.png){: .mx-auto.d-block :}
 
 ### Momentum intution
 
@@ -138,7 +138,7 @@ Because Adagrad keeps accumulating squared gradients in \( G_{t,i} \), the denom
 ## 5. RMSprop
 RMSprop resolves Adagrad’s diminishing learning rate by doing exponential moving average limiting the accumulation of squared gradients . It also effectively Denoises gradient 
 
-![RMSProp Contour Plot](/assets/img/RMSProp_contour_plot_15may_2025.png){: .mx-auto.d-block :}
+![RMSProp Contour Plot]({{ site.baseurl }}/assets/img/RMSProp_contour_plot_15may_2025.png){: .mx-auto.d-block :}
 
 $$
 G_t = \gamma \cdot G_{t-1} + (1 - \gamma) \cdot \nabla J(\theta_t)^2 \\
@@ -155,7 +155,7 @@ where :
 If you noticed, both **Adagrad** and **RMSProp** improve learning rates adaptively, but neither uses **momentum**. 
 Adam combines the benefits of **Momentum** (smoother convergence) and **RMSProp** (adaptive learning rates) into one powerful optimizer.
 
-![Adam Contour Plot](/assets/img/Adam_contour_plot_15may_2025.png){: .mx-auto.d-block :}
+![Adam Contour Plot]({{ site.baseurl }}/assets/img/Adam_contour_plot_15may_2025.png){: .mx-auto.d-block :}
 
 ### Working of Adam Algo
 Adam maintains two moving averages:
@@ -187,7 +187,7 @@ $$
 
 # Summing it all together :
 
-![All Contour Plot](/assets/img/all_optimizers_15may2025.png){: .mx-auto.d-block :}
+![All Contour Plot]({{ site.baseurl }}/assets/img/all_optimizers_15may2025.png){: .mx-auto.d-block :}
 
 
 Hope this was an informative read . Cheers!

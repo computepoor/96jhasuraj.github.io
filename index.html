@@ -1,5 +1,36 @@
 ---
-layout: home
-title: Log
-subtitle: This is where I will blog stuff i keep coming back to
+layout: base
+title: Writing
 ---
+<section class="intro">
+  <div>
+    <small>Suraj Jha / Engineering notes</small>
+    <h1>Learning by<br><em>building.</em></h1>
+    <p>I write about machine learning and systems performance, one small experiment at a time.</p>
+  </div>
+  <svg viewBox="0 0 260 240" aria-hidden="true">
+    <defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".9" fill="currentColor"/></pattern></defs>
+    <rect width="260" height="240" fill="url(#grid)" opacity=".35"/>
+    <g transform="translate(130 120) rotate(-32)" fill="none" stroke="currentColor">
+      {% for i in (1..13) %}<ellipse rx="{{ i | times: 9 }}" ry="{{ i | times: 5 }}"/>{% endfor %}
+    </g>
+    <path d="M24 95L80 154 75 112 113 137 111 121 130 120" stroke="var(--ink)" stroke-width="2" fill="none"/>
+    <g fill="var(--ink)"><circle cx="24" cy="95" r="4"/><circle cx="80" cy="154" r="4"/><circle cx="75" cy="112" r="4"/><circle cx="113" cy="137" r="4"/><circle cx="111" cy="121" r="4"/><circle cx="130" cy="120" r="4"/></g>
+  </svg>
+</section>
+<div class="heading"><h2>Writing</h2><a href="{{ '/tags.html' | relative_url }}">Browse topics ↗</a></div>
+<label>Search articles <input type="search" placeholder="Search titles and topics" oninput="filterNotes(this.value)"></label>
+{% for post in site.posts %}
+<a class="entry" data-tags="{{ post.tags | join: ' ' | escape }}" href="{{ post.url | relative_url }}">
+  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d %b %Y' }}</time>
+  <div><strong>{{ post.title }}</strong><p>{{ post.subtitle }}</p></div><span>↗</span>
+</a>
+{% endfor %}
+<p id="empty" hidden>No matching articles. Try another topic.</p>
+<script>
+  function filterNotes(query) {
+    const entries = document.querySelectorAll('.entry')
+    entries.forEach(row => row.hidden = !(row.textContent + ' ' + row.dataset.tags).toLowerCase().includes(query.trim().toLowerCase()))
+    document.querySelector('#empty').hidden = !!document.querySelector('.entry:not([hidden])')
+  }
+</script>

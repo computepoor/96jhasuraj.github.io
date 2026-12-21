@@ -1,16 +1,10 @@
 ---
 layout: page
-title: About me
-subtitle: Why you'd want to go on a date with me
+title: About
+permalink: /aboutme/
 ---
+I'm Suraj Jha. I write as **computepoor** about machine learning and systems performance.
 
-My name is Inigo Montoya. I have the following qualities:
+I like starting with a question I can answer on my own hardware. How much precision does a classifier need? How much time does a database join spend looking for rows? I explore these questions through small experiments.
 
-- I rock a great mustache
-- I'm extremely loyal to my family
-
-What else do you need?
-
-### My story
-
-To be honest, I'm having some trouble remembering right now, so why don't you just watch [my movie](https://en.wikipedia.org/wiki/The_Princess_Bride_%28film%29) and it will answer **all** your questions.
+[GitHub](https://github.com/computepoor) · [LinkedIn](https://www.linkedin.com/in/suraj-jha-8b2026181/)
