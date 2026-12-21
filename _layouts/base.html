@@ -10,7 +10,7 @@
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}
   </script>
-  <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}?v=2">
   {% if page.mathjax %}
   <script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } }</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
