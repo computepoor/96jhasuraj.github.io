@@ -8,6 +8,8 @@ mathjax: true
 author: Suraj Jha
 ---
 
+[Download the companion Jupyter notebook]({{ "/notebooks/optimizers.ipynb" | relative_url }})
+
 {: .box-success}
 I compare four optimization algorithms on a two-dimensional elliptical loss surface.
 
